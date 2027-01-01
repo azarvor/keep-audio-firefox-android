@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keep Audio Fix</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="settings.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" width="24" height="24" alt="">
+      <h1>Keep Audio Fix</h1>
+    </div>
+    <label class="switch-wrap" title="Global toggle">
+      <input id="enabled" type="checkbox" role="switch" aria-label="Global toggle" disabled>
+      <span class="switch"></span>
+    </label>
+  </header>
+
+  <main>
+    <div class="card current" data-tone="off">
+      <div class="row">
+        <div id="host" class="domain" dir="auto">-</div>
+        <label id="site-control" class="switch-wrap" hidden>
+          <input id="siteEnabled" type="checkbox" role="switch" aria-label="Domain toggle" disabled>
+          <span class="switch"></span>
+        </label>
+      </div>
+      <div class="status-bar">
+        <div id="status" role="status" aria-live="polite">
+          <span id="dot" aria-hidden="true"></span>
+          <span id="message">Checking...</span>
+        </div>
+        <p id="advice" hidden></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="row option-row">
+        <span class="cell-text">
+          <span class="row-title">Auto-next</span>
+          <span class="row-desc">Start prepared track in background</span>
+        </span>
+        <input id="autoNext" type="checkbox" role="switch" disabled>
+        <span class="switch"></span>
+      </label>
+      <label class="row option-row">
+        <span class="cell-text">
+          <span class="row-title">Keep-alive</span>
+          <span class="row-desc">Hold audio context 20 s between tracks</span>
+        </span>
+        <input id="keepAlive" type="checkbox" role="switch" disabled>
+        <span class="switch"></span>
+      </label>
+    </div>
+
+    <p id="error" class="alert" role="alert" hidden></p>
+
+    <details class="card disclosure">
+      <summary>Notes</summary>
+      <ul class="disclosure-body">
+        <li>Start the first track manually in a normal tab.</li>
+        <li>Allow autoplay for this site in Firefox.</li>
+        <li>Set Firefox battery to Unrestricted in Android.</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
